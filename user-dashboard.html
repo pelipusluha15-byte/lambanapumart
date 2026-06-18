@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Pengguna | Lambanapu Mart</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body class="dashboard-body user-dashboard-page">
+  <!-- Sidebar: navigasi dashboard pengguna untuk profil, pesanan, pre-order, dan ulasan. -->
+  <aside class="dashboard-sidebar">
+    <a class="brand-mark" href="index.html"><span class="brand-icon"><i class="bi bi-basket2-fill"></i></span>Lambanapu Mart</a>
+    <nav>
+      <a class="active" href="#profil"><i class="bi bi-person"></i> Profil</a>
+      <a href="#pesanan"><i class="bi bi-bag-check"></i> Pesanan Saya</a>
+      <a href="#preorder"><i class="bi bi-calendar2-check"></i> Pre-Order</a>
+      <a href="#ulasan"><i class="bi bi-star"></i> Ulasan</a>
+      <a href="admin.html"><i class="bi bi-shield-lock"></i> Admin</a>
+    </nav>
+  </aside>
+
+  <!-- Konten utama dashboard pengguna. -->
+  <main class="dashboard-main">
+    <!-- Topbar: sapaan pengguna, tombol tema, dan tombol kembali belanja. -->
+    <header class="dashboard-topbar">
+      <div><span class="eyebrow dark">Pembeli</span><h1>Halo, Baskara Putra</h1></div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Ganti tema"><i class="bi bi-moon-stars"></i></button>
+        <a class="btn btn-success" href="index.html#katalog">Belanja Lagi</a>
+      </div>
+    </header>
+
+    <!-- Profil: informasi pembeli dan ringkasan aktivitas akun. -->
+    <section id="profil" class="dashboard-section">
+      <div class="user-overview-grid">
+        <div class="panel-card profile-panel">
+          <img src="baskara putra.jpg" alt="Foto profil Baskara Putra">
+          <h2>Baskara Putra</h2>
+          <p>Pembeli aktif Lambanapu Mart. Sering membeli ikan air tawar, sayur Marangga Hamu, kain tenun, dan padi premium.</p>
+          <span><i class="bi bi-award"></i> Member sejak 2026</span>
+        </div>
+
+        <div class="user-activity-panel">
+          <div class="dashboard-metrics user-metrics">
+            <div class="metric-card"><i class="bi bi-bag"></i><b>18</b><span>Pesanan</span></div>
+            <div class="metric-card"><i class="bi bi-calendar-heart"></i><b>4</b><span>Pre-order</span></div>
+            <div class="metric-card"><i class="bi bi-star-fill"></i><b>12</b><span>Ulasan</span></div>
+          </div>
+          <div class="panel-card orders-panel">
+            <h2>Pesanan Terbaru</h2>
+            <div class="status-row"><span>Terong Ungu</span><b>Dikirim</b></div>
+            <div class="status-row"><span>Ikan Nila Merah</span><b>Dikemas</b></div>
+            <div class="status-row"><span>Beras Padi Premium</span><b>Selesai</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pesanan Saya: ringkasan pesanan pengguna dengan tombol aksi cepat. -->
+    <section id="pesanan" class="dashboard-section">
+      <div class="panel-card">
+        <div class="section-heading split-heading mb-0">
+          <div><span class="eyebrow dark">Pesanan Saya</span><h2>Riwayat dan status belanja</h2></div>
+          <a class="btn btn-outline-success" href="index.html#katalog">Cari Produk</a>
+        </div>
+        <div class="order-flow mt-3">
+          <button type="button" data-user-action="Pesanan Terong Ungu sedang dalam pengiriman.">Terong Ungu - Dikirim</button>
+          <button type="button" data-user-action="Pesanan Ikan Nila Merah sedang dikemas.">Ikan Nila Merah - Dikemas</button>
+          <button type="button" data-user-action="Pesanan Beras Padi Premium sudah selesai.">Beras Padi Premium - Selesai</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pre-Order: daftar jadwal pre-order panen yang bisa dipilih pengguna. -->
+    <section id="preorder" class="dashboard-section">
+      <div class="panel-card">
+        <h2>Pre-Order Panen Aktif</h2>
+        <div class="order-flow">
+          <button type="button" data-user-action="Pre-order Padi Premium dibuka.">Padi Premium - Juli 2026</button>
+          <button type="button" data-user-action="Pre-order Ikan Air Tawar dibuka.">Ikan Air Tawar - September 2026</button>
+          <button type="button" data-user-action="Pre-order Hortikultura dibuka.">Hortikultura - Setelah panen kebun</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ulasan: tombol untuk memberi ulasan produk yang pernah dibeli. -->
+    <section id="ulasan" class="dashboard-section">
+      <div class="panel-card">
+        <div class="section-heading split-heading mb-0">
+          <div><span class="eyebrow dark">Ulasan</span><h2>Bagikan pengalaman belanja</h2></div>
+          <button class="btn btn-success" type="button" data-user-action="Form ulasan siap dihubungkan ke database."><i class="bi bi-star"></i> Tulis Ulasan</button>
+        </div>
+        <div class="order-flow mt-3">
+          <button type="button" data-user-action="Ulasan ikan air tawar dibuka.">Ikan Air Tawar</button>
+          <button type="button" data-user-action="Ulasan kain tenun dibuka.">Kain Tenun</button>
+          <button type="button" data-user-action="Ulasan hortikultura dibuka.">Hortikultura</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- JavaScript khusus dashboard pengguna. -->
+  <script src="js/user-dashboard.js"></script>
+</body>
+</html>

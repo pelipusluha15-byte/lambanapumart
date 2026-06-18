@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Admin | Lambanapu Mart</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+  <!-- Sidebar: navigasi utama untuk berpindah antarbagian dashboard admin. -->
+  <aside class="dashboard-sidebar">
+    <a class="brand-mark" href="index.html"><span class="brand-icon"><i class="bi bi-basket2-fill"></i></span>Lambanapu Mart</a>
+    <nav>
+      <a class="active" href="#overview"><i class="bi bi-speedometer2"></i> Overview</a>
+      <a href="#produk"><i class="bi bi-box-seam"></i> Produk</a>
+      <a href="#kategori"><i class="bi bi-tags"></i> Kategori</a>
+      <a href="#pesanan"><i class="bi bi-receipt"></i> Pesanan</a>
+      <a href="#pengguna"><i class="bi bi-people"></i> Pengguna</a>
+      <a href="#laporan"><i class="bi bi-file-earmark-bar-graph"></i> Laporan</a>
+    </nav>
+  </aside>
+
+  <!-- Konten utama dashboard admin. -->
+  <main class="dashboard-main">
+    <!-- Topbar: judul dashboard, tombol ganti tema, dan tombol kembali ke website utama. -->
+    <header class="dashboard-topbar">
+      <div>
+        <span class="eyebrow dark">Admin Panel</span>
+        <h1>Dashboard Lambanapu Mart</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Ganti tema"><i class="bi bi-moon-stars"></i></button>
+        <a class="btn btn-outline-success" href="index.html">Lihat Website</a>
+      </div>
+    </header>
+
+    <!-- Overview: ringkasan angka penting dan grafik performa admin. -->
+    <section id="overview" class="dashboard-section">
+      <div class="dashboard-metrics">
+        <div class="metric-card"><i class="bi bi-box"></i><b>128</b><span>Total produk</span></div>
+        <div class="metric-card"><i class="bi bi-cash-coin"></i><b>Rp84,7jt</b><span>Total penjualan</span></div>
+        <div class="metric-card"><i class="bi bi-receipt"></i><b>1.820</b><span>Transaksi</span></div>
+        <div class="metric-card dominant-metric"><i class="bi bi-trophy"></i><b>Padi</b><span>Komoditas terlaris</span></div>
+      </div>
+      <div class="row g-4 mt-1">
+        <div class="col-lg-8"><div class="chart-card"><canvas id="adminChart" height="120"></canvas></div></div>
+        <div class="col-lg-4">
+          <div class="panel-card">
+            <h2>Status Pesanan</h2>
+            <button class="status-row" type="button" data-admin-action="Melihat pesanan menunggu konfirmasi"><span>Menunggu konfirmasi</span><b>18</b></button>
+            <button class="status-row" type="button" data-admin-action="Melihat pesanan sedang dikemas"><span>Dikemas</span><b>23</b></button>
+            <button class="status-row" type="button" data-admin-action="Melihat pesanan sedang dikirim"><span>Dikirim</span><b>41</b></button>
+            <button class="status-row" type="button" data-admin-action="Melihat pesanan selesai"><span>Selesai</span><b>1.738</b></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manajemen Produk: tabel produk yang barisnya dibuat otomatis dari js/admin.js. -->
+    <section id="produk" class="dashboard-section">
+      <div class="section-heading split-heading">
+        <div><span class="eyebrow dark">Manajemen Produk</span><h2>Tambah, edit, dan hapus produk</h2></div>
+        <button class="btn btn-success" data-admin-action="Tambah produk"><i class="bi bi-plus-circle"></i> Tambah Produk</button>
+      </div>
+      <div class="table-responsive panel-card">
+        <table class="table align-middle dashboard-table">
+          <thead><tr><th>Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Status</th><th>Aksi</th></tr></thead>
+          <!-- adminProductRows akan diisi otomatis dari array adminProducts di js/admin.js. -->
+          <tbody id="adminProductRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Manajemen Kategori: daftar kategori utama produk Lambanapu Mart. -->
+    <section id="kategori" class="dashboard-section">
+      <div class="panel-card">
+        <h2>Manajemen Kategori</h2>
+        <div class="category-manager">
+          <button type="button" data-admin-action="Kelola kategori Tanaman Pangan">Tanaman Pangan</button>
+          <button type="button" data-admin-action="Kelola kategori Perikanan Air Tawar">Perikanan Air Tawar</button>
+          <button type="button" data-admin-action="Kelola kategori Tenun">Tenun</button>
+          <button type="button" data-admin-action="Kelola kategori Hortikultura">Hortikultura</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manajemen Pesanan: tombol aksi untuk proses pesanan admin. -->
+    <section id="pesanan" class="dashboard-section">
+      <div class="panel-card">
+        <h2>Manajemen Pesanan</h2>
+        <div class="order-flow">
+          <button data-admin-action="Konfirmasi pesanan">Konfirmasi Pesanan</button><button data-admin-action="Status pengiriman">Status Pengiriman</button><button data-admin-action="Riwayat transaksi">Riwayat Transaksi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manajemen Pengguna: ringkasan jumlah admin, penjual, dan pembeli. -->
+    <section id="pengguna" class="dashboard-section">
+      <div class="panel-card">
+        <h2>Manajemen Pengguna</h2>
+        <div class="user-role-grid">
+          <button type="button" data-admin-action="Melihat daftar admin"><b>3</b><span>Admin</span></button>
+          <button type="button" data-admin-action="Melihat daftar penjual"><b>42</b><span>Penjual</span></button>
+          <button type="button" data-admin-action="Melihat daftar pembeli"><b>864</b><span>Pembeli</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Laporan: tombol export laporan penjualan ke PDF atau Excel. -->
+    <section id="laporan" class="dashboard-section">
+      <div class="panel-card">
+        <div class="section-heading split-heading mb-0">
+          <div><h2>Laporan</h2><p>Laporan penjualan, transaksi, dan produk terlaris.</p></div>
+          <div class="report-actions">
+            <button class="btn btn-outline-danger" data-admin-action="Export PDF"><i class="bi bi-filetype-pdf"></i> Export PDF</button>
+            <button class="btn btn-outline-success" data-admin-action="Export Excel"><i class="bi bi-file-earmark-excel"></i> Export Excel</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Script Chart.js dan JavaScript khusus dashboard admin. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
